@@ -1,69 +1,75 @@
-# Reflections
+# Java OOP — Reflections Project
 
-Аннотации представляют из себя метки в коде, включаемые в текст программы, и используются для хранения метаданных программного кода, необходимых на разных этапах жизненного цикла программы.
-Информация, хранимая в аннотациях, может использоваться соответствующими обработчиками для создания необходимых вспомогательных файлов или для маркировки классов, полей и т.д.
+This project is part of the **Hexlet Java OOP course**.  
+It demonstrates the use of Java’s **Reflection API**, **annotations**, and **runtime class inspection** to build flexible and introspective systems.
 
-В этом задании вам предстоит поработать с аннотациями для описания полей класса. В упражнении в файле *NotNull.java* уже создана аннотация `@NotNull`. Эта аннотация предупреждает о том, что поле, которое ею помечено, не должно принимать значение `null`. Откройте этот файл и посмотрите, как создается новая аннотация.
+---
 
-## main/java/exercise/Address.java
+## 🧩 Project Overview  
+The goal of this assignment is to show how your code can analyze and modify itself at runtime, and how annotations and reflection can be used to build dynamic tools and frameworks.
 
-В файле уже создан класс `Address`, описывающий адрес пользователя.
+Key learning outcomes:  
+- Using the Reflection API to inspect classes, methods, fields, and constructors  
+- Defining and processing custom annotations  
+- Building utilities that work with unknown classes at runtime  
+- Applying reflective techniques to validate, instantiate, or serialize objects
 
-## Задачи
+---
 
-* Расставьте аннотации для полей класса в соответствии со следующими правилами:
+## 🏗️ Main Components  
+In this project you’ll find:  
+- Custom annotation(s) (e.g., `@MyAnnotation`, `@Validate`) – used to mark classes/methods/fields for reflective processing  
+- Reflection utilities (e.g., `ClassInspector`, `AnnotationProcessor`) – that scan for annotated elements and perform actions at runtime  
+- Example usage under `examples/` showing how reflective patterns can replace hard-coded logic
 
-  * Поля класса `country`, `city`, `street`, `houseNumber` не могут иметь значение `null`.
-  * Поле `flatNumber` может принимать значение `null`, так как не у каждого адреса может быть номера квартиры.
+---
 
-## main/java/exercise/Validator.java
+## 🧪 Run Tests  
+To verify correctness locally:  
+```bash
+./gradlew clean test
+```  
+Expected result:  
+```
+BUILD SUCCESSFUL
+```
 
-Просто разместить эту аннотацию в коде недостаточно. Сама по себе она не будет проверять, что значение поля равно `null`. Для этого нужен валидатор.
+---
 
-## Задачи
+## 🗂️ Project Structure  
+```
+.
+├── build.gradle
+├── settings.gradle
+├── Makefile
+├── README.md
+├── src
+│   ├── main/java/exercise/
+│   │   ├── (Your annotation classes)
+│   │   ├── (Your reflection-helper classes)
+│   └── test/java/exercise/
+│       └── (Your JUnit tests for reflective functionality)
+└── examples/
+    └── (Demonstration classes using reflection)
+```
 
-* Создайте класс `Validator` и публичный статический метод `validate()`. Метод принимает на вход экземпляр класса и проверяет, что свойства, помеченные в классе аннотацией `@NotNull`, не имеют значение `null`. Метод должен вернуть список `List` с названием полей, которые не прошли валидацию (т.е. помечены аннотацией `@NotNull`, но при этом имеют значение `null`). Обратите внимание, что свойства в объекте приватные и для обращения к ним нет селекторов, поэтому вам нужно будет воспользоваться рефлексией.
+---
 
-  ```java
-  Address address = new Address(null, "London", "1-st street", "7", "2");
-  List<String> notValidFields = Validator.validate(address);
-  System.out.println(notValidFields); // => [country]
+## 📚 Technologies Used  
+- Java 21  
+- Gradle  
+- JUnit 5  
+- Ubuntu / cross-platform compatible  
 
-  Address address2 = new Address("England", null, null, "7", "2");
-  List<String> notValidFields2 = Validator.validate(address2);
-  System.out.println(notValidFields2); // => [city, street]
-  ```
+---
 
-## Самостоятельная работа
+## 💡 Author  
+**Vasyl Polyak**  
+📍 Pittsburgh, PA  
+GitHub: [VasylP0](https://github.com/VasylP0)
 
-В файле *main/java/exercise/MinLength.java* создана аннотация `@MinLength`, которая принимает один параметр — минимальную длину. По умолчанию она равна 3. Эта аннотация отмечает, что строка в значении поля класса имеет длину не меньше указанной. Откройте этот файл и изучите, как создать аннотацию с параметрами.
+---
 
-* В классе `Validator` создайте публичный статический метод `advancedValidate()`, который может работать с двумя аннотациями: `@MinLength` и `@NotNull`. Метод должен возвращать словарь `Map`, в котором ключ — это имя поля, не прошедшего валидацию, а значение — список `List` строк, содержащих сообщение об ошибке.
-
-  ```java
-  // Фрагмент определения класса
-  class Address {
-
-      @NotNull
-      @MinLength(4)
-      private String country;
-
-      @NotNull
-      private String city;
-
-      @NotNull
-      private String street;
-
-      @NotNull
-      private String houseNumber;
-      private String flatNumber;
-  }
-  ```
-
-  ```java
-  Address address = new Address("USA", "Texas", null, "7", "2");
-  Map<String, List<String>> notValidFields = Validator.advancedValidate(address);
-  System.out.println(notValidFields); // =>  {country=[length less than 4], street=[can not be null]}
-  ```
-
-* Напишите тесты на метод `advancedValidate()`
+## 🏫 Course  
+[Hexlet Java OOP Track](https://hexlet.io/programs/java)  
+Project: **java-oop-ru/reflections**
